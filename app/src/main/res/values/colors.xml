@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy">#0B3C6C</color>
+    <color name="navy_dark">#082C50</color>
+    <color name="teal">#159A8C</color>
+    <color name="rouge">#D6455A</color>
+    <color name="violet">#7A5FD0</color>
+    <color name="fond">#F4F7FB</color>
+    <color name="carte">#FFFFFF</color>
+    <color name="texte">#16283C</color>
+    <color name="gris">#6B7F95</color>
+    <color name="bordure">#E2E9F2</color>
+    <color name="blanc">#FFFFFF</color>
+</resources>
