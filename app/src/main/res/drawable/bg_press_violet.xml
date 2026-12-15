@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="16dp" />
+            <solid android:color="#147A5FD0" />
+            <stroke android:width="2dp" android:color="@color/violet" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/bg_carte" />
+</selector>
