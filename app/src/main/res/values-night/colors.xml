@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fond">#101820</color>
+    <color name="carte">#1B2735</color>
+    <color name="texte">#EEF3F8</color>
+    <color name="gris">#9FB2C5</color>
+    <color name="bordure">#2B3B4F</color>
+</resources>
