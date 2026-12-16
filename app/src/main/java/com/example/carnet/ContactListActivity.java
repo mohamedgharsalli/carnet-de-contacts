@@ -33,6 +33,11 @@ public class ContactListActivity extends AppCompatActivity {
     private TextView tvCount, tvEmpty;
     private DbHelper db;
     private List<Contact> contacts = new ArrayList<>();
+    private final List<Map<String, String>> data = new ArrayList<>();
+    private final List<String> keys = new ArrayList<>();
+    private SimpleAdapter adapter;
+    private int loadGen = 0;
+    private String lastSig = "";
     private String catFilter = "Tous";
     private static final String[] CATS = {"Tous", "★ Favoris", "Famille", "Amis", "Travail", "Autre"};
 
@@ -192,39 +197,80 @@ public class ContactListActivity extends AppCompatActivity {
 
     private void scrollToLetter(char letter) {
         for (int i = 0; i < contacts.size(); i++) {
-            if (bucketOf(contacts.get(i).fullName()) == letter) {
+            String k = i < keys.size() ? keys.get(i) : sortKey(contacts.get(i).fullName());
+            char up = k.isEmpty() ? '#' : Character.toUpperCase(k.charAt(0));
+            char b = (up >= 'A' && up <= 'Z') ? up : '#';
+            if (b == letter) {
                 listView.setSelection(i);
                 return;
             }
         }
     }
 
-    private void load() {
-        boolean asc = getSharedPreferences("prefs", MODE_PRIVATE)
-                .getString("sort", "asc").equals("asc");
-        contacts = db.getAll(etSearch.getText().toString().trim(), asc, catFilter.replace("★ ", ""));
-        java.util.Collections.sort(contacts, (a, b) -> {
-            int ba = bucketOf(a.fullName()) == '#' ? 1 : 0;
-            int bb = bucketOf(b.fullName()) == '#' ? 1 : 0;
-            if (ba != bb) return asc ? ba - bb : bb - ba;
-            int cmp = sortKey(a.fullName()).compareTo(sortKey(b.fullName()));
-            return asc ? cmp : -cmp;
-        });
+    private static int bucketRank(String k) {
+        if (k == null || k.isEmpty()) return 1;
+        char up = Character.toUpperCase(k.charAt(0));
+        return (up >= 'A' && up <= 'Z') ? 0 : 1;
+    }
 
-        List<Map<String, String>> data = new ArrayList<>();
-        for (Contact c : contacts) {
-            Map<String, String> m = new HashMap<>();
-            m.put("initials", c.initials());
-            m.put("name", c.fullName());
-            m.put("tel", Contact.formatTel(c.tel));
-            m.put("photo", c.photo == null ? "" : c.photo);
-            m.put("fav", c.fav ? "★" : "☆");
-            data.add(m);
+    private void load() {
+        final boolean asc = getSharedPreferences("prefs", MODE_PRIVATE)
+                .getString("sort", "asc").equals("asc");
+        final String query = etSearch.getText().toString().trim();
+        final String cat = catFilter.replace("★ ", "");
+        final int gen = ++loadGen;
+        new Thread(() -> {
+            List<Contact> loaded = db.getAll(query, asc, cat);
+            final java.util.Map<Contact, String> keyOf = new java.util.IdentityHashMap<>();
+            for (Contact c : loaded) keyOf.put(c, sortKey(c.fullName()));
+            java.util.Collections.sort(loaded, (a, b) -> {
+                String ka = keyOf.get(a), kb = keyOf.get(b);
+                int ba = bucketRank(ka);
+                int bb = bucketRank(kb);
+                if (ba != bb) return asc ? ba - bb : bb - ba;
+                int cmp = ka.compareTo(kb);
+                return asc ? cmp : -cmp;
+            });
+            List<Map<String, String>> rows = new ArrayList<>();
+            List<String> newKeys = new ArrayList<>();
+            long sig = loaded.size();
+            for (Contact c : loaded) {
+                Map<String, String> m = new HashMap<>();
+                m.put("initials", c.initials());
+                m.put("name", c.fullName());
+                m.put("tel", Contact.formatTel(c.tel));
+                m.put("photo", c.photo == null ? "" : c.photo);
+                m.put("fav", c.fav ? "★" : "☆");
+                rows.add(m);
+                newKeys.add(keyOf.get(c));
+                sig = sig * 31 + c.id * 2 + (c.fav ? 1 : 0);
+            }
+            final String sigStr = query + "|" + cat + "|" + asc + "|" + sig;
+            runOnUiThread(() -> {
+                if (gen != loadGen || isFinishing()) return;
+                if (sigStr.equals(lastSig) && adapter != null) return;
+                lastSig = sigStr;
+                contacts = loaded;
+                data.clear();
+                data.addAll(rows);
+                keys.clear();
+                keys.addAll(newKeys);
+                showList(asc);
+            });
+        }).start();
+    }
+
+    private void showList(boolean asc) {
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
+            tvCount.setText(getString(R.string.contacts_n, contacts.size()));
+            ((TextView) findViewById(R.id.tvSort)).setText(getString(R.string.tri_label, asc ? "A → Z" : "Z → A"));
+            return;
         }
-        SimpleAdapter adapter = new SimpleAdapter(this, data, R.layout.item_contact,
+        SimpleAdapter binderAdapter = new SimpleAdapter(this, data, R.layout.item_contact,
                 new String[]{"initials", "name", "tel", "photo", "fav"},
                 new int[]{R.id.tvInitials, R.id.tvName, R.id.tvTel, R.id.imgPhoto, R.id.tvFav});
-        adapter.setViewBinder((view, value, text) -> {
+        binderAdapter.setViewBinder((view, value, text) -> {
             if (view.getId() == R.id.tvInitials) {
                 String ini = value == null ? "?" : value.toString();
                 ((TextView) view).setText(ini);
@@ -258,7 +304,7 @@ public class ContactListActivity extends AppCompatActivity {
             }
             return false;
         });
-        listView.setAdapter(new SimpleAdapter(this, data, R.layout.item_contact,
+        adapter = new SimpleAdapter(this, data, R.layout.item_contact,
                 new String[]{"initials", "name", "tel", "photo", "fav"},
                 new int[]{R.id.tvInitials, R.id.tvName, R.id.tvTel, R.id.imgPhoto, R.id.tvFav}) {
             @Override
@@ -277,8 +323,9 @@ public class ContactListActivity extends AppCompatActivity {
                 });
                 return v;
             }
-        });
-        ((SimpleAdapter) listView.getAdapter()).setViewBinder(adapter.getViewBinder());
+        };
+        adapter.setViewBinder(binderAdapter.getViewBinder());
+        listView.setAdapter(adapter);
         tvCount.setText(getString(R.string.contacts_n, contacts.size()));
         ((TextView) findViewById(R.id.tvSort)).setText(getString(R.string.tri_label, asc ? "A → Z" : "Z → A"));
     }
