@@ -4,7 +4,7 @@
     <string name="app_title">Carnet de Contacts</string>
     <string name="subtitle"></string>
     <string name="ma_carte">Ma carte</string>
-    <string name="ma_carte_sub">Mon numéro en code circulaire — toucher pour afficher</string>
+    <string name="ma_carte_sub">Mon numéro en Code MAG — toucher pour afficher</string>
     <string name="ajouter">Ajouter</string>
     <string name="ajouter_sub">Nouveau contact</string>
     <string name="liste">Liste</string>
@@ -86,7 +86,7 @@
     <string name="partager_carte">Partager ma carte</string>
     <string name="qr_indisponible">Code indisponible</string>
     <string name="carte_enregistree">Carte enregistrée</string>
-    <string name="nfc_absent">NFC non disponible sur cet appareil : utilisez le code circulaire.</string>
+    <string name="nfc_absent">NFC non disponible sur cet appareil : utilisez le Code MAG.</string>
     <string name="nfc_off">NFC désactivé : activez-le dans les réglages du téléphone.</string>
     <string name="nfc_pret">NFC prêt : touchez « Envoyer par NFC » puis approchez un tag ou un appareil compatible.</string>
     <string name="nfc_approchez">Approchez maintenant un tag NFC pour y écrire votre carte…</string>
@@ -95,7 +95,7 @@
     <string name="export_ok">Contacts exportés : %1$d</string>
     <string name="import_ok">Import terminé : %1$d contact(s) ajouté(s)</string>
     <string name="fichier_illisible">Fichier illisible</string>
-    <string name="scan_prompt">Placez le code circulaire dans le cercle</string>
+    <string name="scan_prompt">Placez le Code MAG dans le cercle</string>
     <string name="scan_ok">Contact scanné : vérifiez puis enregistrez</string>
     <string name="scan_ko">Code non reconnu : ce n\'est pas une carte de contact</string>
     <string name="aucune_app">Aucune application disponible pour cette action</string>
