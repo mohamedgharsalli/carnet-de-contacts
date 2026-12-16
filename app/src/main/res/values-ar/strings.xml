@@ -4,7 +4,7 @@
     <string name="app_title">دفتر الاتصال</string>
     <string name="subtitle"></string>
     <string name="ma_carte">بطاقتي</string>
-    <string name="ma_carte_sub">رقمي في رمز دائري — المس للعرض</string>
+    <string name="ma_carte_sub">رقمي في Code MAG — المس للعرض</string>
     <string name="ajouter">إضافة</string>
     <string name="ajouter_sub">جهة اتصال جديدة</string>
     <string name="liste">القائمة</string>
@@ -86,7 +86,7 @@
     <string name="partager_carte">مشاركة بطاقتي</string>
     <string name="qr_indisponible">الرمز غير متاح</string>
     <string name="carte_enregistree">تم حفظ البطاقة</string>
-    <string name="nfc_absent">NFC غير متوفر على هذا الجهاز: استعمل الرمز الدائري.</string>
+    <string name="nfc_absent">NFC غير متوفر على هذا الجهاز: استعمل Code MAG.</string>
     <string name="nfc_off">NFC معطّل: فعّله من إعدادات الهاتف.</string>
     <string name="nfc_pret">NFC جاهز: المس «إرسال عبر NFC» ثم قرّب وسماً أو جهازاً متوافقاً.</string>
     <string name="nfc_approchez">قرّب الآن وسم NFC لكتابة بطاقتك…</string>
@@ -95,7 +95,7 @@
     <string name="export_ok">الجهات المصدّرة: %1$d</string>
     <string name="import_ok">انتهى الاستيراد: أُضيفت %1$d جهة</string>
     <string name="fichier_illisible">ملف غير قابل للقراءة</string>
-    <string name="scan_prompt">ضع الرمز الدائري داخل الدائرة وانتظر لحظة</string>
+    <string name="scan_prompt">ضع Code MAG داخل الدائرة وانتظر لحظة</string>
     <string name="scan_ok">تم مسح الجهة: تحقق ثم احفظ</string>
     <string name="scan_ko">رمز غير معروف: ليست بطاقة اتصال</string>
     <string name="aucune_app">لا يوجد تطبيق متاح لهذا الإجراء</string>
