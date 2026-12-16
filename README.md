@@ -8,13 +8,13 @@ Application Android de gestion de contacts avec comptes réels et synchronisatio
 |---|---|---|---|
 | ![Accueil](docs/screenshots/accueil.png) | ![Liste](docs/screenshots/liste.png) | ![Ma carte](docs/screenshots/ma-carte.png) | ![Détails](docs/screenshots/details.png) |
 
-Le code circulaire de la carte personnelle s'inspire du parachute de la sonde Perseverance de la NASA (2021), dont les anneaux orange et blanc codent un message en binaire : ici, arc blanc = 1 et vide = 0, avec correction Reed-Solomon et contrôle CRC16 pour une lecture fiable même inclinée.
+Le **Code MAG** (Mohamed Amine Gharsalli), le code circulaire de la carte personnelle, s'inspire du parachute de la sonde Perseverance de la NASA (2021), dont les anneaux orange et blanc codent un message en binaire : ici, arc blanc = 1 et vide = 0, avec correction Reed-Solomon et contrôle CRC16 pour une lecture fiable même inclinée.
 
 ## Fonctionnalités
 
 - **Comptes réels Firebase** : inscription et connexion par Google uniquement (Credential Manager natif, deux gestes). Google vérifie l'identité du titulaire ; un compte Google jamais inscrit est refusé en mode « J'ai déjà un compte ».
 - **Synchronisation cloud** : profil et contacts enregistrés dans Firestore sous `users/{uid}` ; règles de sécurité limitées au propriétaire. SQLite sert de cache hors-ligne, chaque modification est envoyée au serveur et la liste est fusionnée au retour sur l'écran.
-- **Code circulaire** : carte personnelle et fiches contacts encodées en code circulaire propre à l'application (anneaux concentriques, correction Reed-Solomon, contrôle CRC16, logo au centre), avec scanner caméra intégré qui décode même incliné, avec reflet, et en scène extrême à faible contraste. Partage en texte et écriture NFC (vCard).
+- **Code MAG** : carte personnelle et fiches contacts encodées en Code MAG, code circulaire propre à l'application créé par Mohamed Amine Gharsalli (anneaux concentriques, correction Reed-Solomon, contrôle CRC16, logo au centre), avec scanner caméra intégré qui décode même incliné, avec reflet, et en scène extrême à faible contraste. Partage en texte et écriture NFC (vCard).
 - **Gestion complète** : ajout/modification/suppression avec validation, photo caméra ou galerie, prévention des doublons, favoris, catégories, recherche instantanée, index A–Z + # (tri insensible aux accents et aux symboles), appels/SMS/e-mails par intents implicites.
 - **Saisie téléphonique intelligente** : le numéro se tape en continu, le pays est détecté dès l'indicatif (+216…), le regroupement des chiffres est automatique et la longueur nationale attendue est contrôlée par pays (8 chiffres pour la Tunisie, etc.) avec indication en direct ; un numéro sans indicatif affiche « 🌐 ? » et demande le pays.
 - **Opérateur automatique** : la fiche contact affiche l'opérateur déduit du préfixe du numéro (Tunisie Telecom, Ooredoo, Orange et préfixes de plusieurs pays), avec la mention « selon le préfixe » ; à défaut, le pays est affiché.
@@ -44,15 +44,15 @@ Le code circulaire de la carte personnelle s'inspire du parachute de la sonde Pe
 app/src/main/java/com/example/carnet/
 ├── SplashActivity / OnboardingActivity   premier lancement et authentification Google
 ├── MainActivity                          accueil
-├── FormActivity                          ajout / modification, scan du code circulaire
+├── FormActivity                          ajout / modification, scan du Code MAG
 ├── ContactListActivity                   liste, recherche, recherche intelligente
 ├── DetailsActivity                       fiche contact
-├── MaCarteActivity                       carte personnelle + code circulaire + NFC
+├── MaCarteActivity                       carte personnelle + Code MAG + NFC
 ├── PrefsActivity                         thème, tri, langue, sauvegarde, déconnexion
 ├── BlockedActivity                       numéros bloqués
 ├── PhoneImport                           import des contacts du téléphone
 ├── PhoneRules / OperatorDetector         règles téléphoniques par pays et opérateur par préfixe
-├── CircularCode / CircularScanActivity   code circulaire et scanner
+├── CircularCode / CircularScanActivity   Code MAG et scanner
 ├── AuthClient / SyncManager              serveur Firebase et synchronisation
 └── DbHelper / Contact                    SQLite local
 ```
