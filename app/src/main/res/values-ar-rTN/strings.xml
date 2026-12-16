@@ -4,7 +4,7 @@
     <string name="app_title">دفتر الاتصال</string>
     <string name="subtitle"></string>
     <string name="ma_carte">الكارطة متاعي</string>
-    <string name="ma_carte_sub">رقمي في رمز دائري — امس باش تشوف</string>
+    <string name="ma_carte_sub">رقمي في Code MAG — امس باش تشوف</string>
     <string name="ajouter">زيد</string>
     <string name="ajouter_sub">جهة جديدة</string>
     <string name="liste">الليستة</string>
@@ -86,7 +86,7 @@
     <string name="partager_carte">شارك الكارطة متاعي</string>
     <string name="qr_indisponible">الرمز ما يخدمش</string>
     <string name="carte_enregistree">الكارطة تسجّلت</string>
-    <string name="nfc_absent">NFC ما يخدمش في التليفون هذا: استعمل الكود الدائري.</string>
+    <string name="nfc_absent">NFC ما يخدمش في التليفون هذا: استعمل Code MAG.</string>
     <string name="nfc_off">NFC مسكّر: حلّو من إعدادات التلفون.</string>
     <string name="nfc_pret">NFC حاضر: امس «ابعث بـ NFC» وقرّب وسم ولا جهاز يتوافق.</string>
     <string name="nfc_approchez">قرّب توا وسم NFC باش نكتبو الكارطة…</string>
@@ -95,7 +95,7 @@
     <string name="export_ok">الجهات المصدّرة: %1$d</string>
     <string name="import_ok">الاستيراد كمّل: تزادت %1$d جهة</string>
     <string name="fichier_illisible">الملف ما يتقراش</string>
-    <string name="scan_prompt">حط الكود الدائري في وسط الدائرة واستنى شوية</string>
+    <string name="scan_prompt">حط Code MAG في وسط الدائرة واستنى شوية</string>
     <string name="scan_ok">الجهة تمسحت: ثبّت وسجّل</string>
     <string name="scan_ko">الرمز ما تعرفش: ماهيش كارطة اتصال</string>
     <string name="aucune_app">ما فما حتى تطبيق للعملية هاذي</string>
