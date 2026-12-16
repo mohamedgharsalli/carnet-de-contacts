@@ -4,7 +4,7 @@
     <string name="app_title">Contacts Book</string>
     <string name="subtitle"></string>
     <string name="ma_carte">My card</string>
-    <string name="ma_carte_sub">My number as a circular code — tap to show</string>
+    <string name="ma_carte_sub">My number as a Code MAG — tap to show</string>
     <string name="ajouter">Add</string>
     <string name="ajouter_sub">New contact</string>
     <string name="liste">List</string>
@@ -86,7 +86,7 @@
     <string name="partager_carte">Share my card</string>
     <string name="qr_indisponible">Code unavailable</string>
     <string name="carte_enregistree">Card saved</string>
-    <string name="nfc_absent">NFC not available on this device: use the circular code.</string>
+    <string name="nfc_absent">NFC not available on this device: use the Code MAG.</string>
     <string name="nfc_off">NFC is off: enable it in phone settings.</string>
     <string name="nfc_pret">NFC ready: tap “Send by NFC” then bring a tag or compatible device close.</string>
     <string name="nfc_approchez">Now bring an NFC tag close to write your card…</string>
@@ -95,7 +95,7 @@
     <string name="export_ok">Contacts exported: %1$d</string>
     <string name="import_ok">Import done: %1$d contact(s) added</string>
     <string name="fichier_illisible">Unreadable file</string>
-    <string name="scan_prompt">Fit the circular code inside the circle</string>
+    <string name="scan_prompt">Fit the Code MAG inside the circle</string>
     <string name="scan_ok">Contact scanned: check then save</string>
     <string name="scan_ko">Unknown code: not a contact card</string>
     <string name="aucune_app">No app available for this action</string>
